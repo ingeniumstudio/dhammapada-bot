@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-import datetime
+#  import datetime
 import os
 import json
 import random
@@ -18,21 +18,20 @@ VERSE_FILEPATH = os.path.expanduser("~/.dhammapada-bot.txt")
 #  FORMAT_LOCAL = """\
 #  {verse}
 #
-#  {signature:>{line_size}}
-#  {date:>{line_size}}\
+#  {signature}
+#  {date}\
 #  """
 FORMAT_LOCAL = """\
 {verse}
 
-{signature}
-{date}\
+{signature}\
 """
 
 
-def print_debug(bot):
-
-    print("message_local", bot.formatted_texts['local'], sep="\n\n",
-          end="\n\n")
+#  def print_debug(bot):
+#
+#      print("message_local", bot.formatted_texts['local'], sep="\n\n",
+#            end="\n\n")
 
 
 class DhammapadaBot:
@@ -53,10 +52,10 @@ class DhammapadaBot:
 
     def format_texts(self):
 
-        formatted_date_time = datetime.datetime.now().strftime("%a %b %d %Y, "
-                                                               "%I:%M:%S%p "
-                                                               "GMT-3")
-        date = f"[{formatted_date_time}]"
+        #  formatted_date_time = datetime.datetime.now().strftime("%a %b %d %Y, "
+        #                                                         "%I:%M:%S%p "
+        #                                                         "GMT-3")
+        #  date = f"[{formatted_date_time}]"
 
         verse = self.verse
         signature = self.signature
@@ -67,9 +66,11 @@ class DhammapadaBot:
         #                                      signature=signature,
         #                                      date=date,
         #                                      line_size=line_size)
+        #  message_local = FORMAT_LOCAL.format(verse=verse,
+        #                                      signature=signature,
+        #                                      date=date)
         message_local = FORMAT_LOCAL.format(verse=verse,
-                                            signature=signature,
-                                            date=date)
+                                            signature=signature)
 
         formatted_texts = {
                 "local": message_local,
@@ -109,11 +110,11 @@ class DhammapadaBot:
     #
     #      return lenghtiest_line
 
-    def print_verse(self):
-
-        verse = self.formatted_texts['local']
-
-        print(verse)
+    #  def print_verse(self):
+    #
+    #      verse = self.formatted_texts['local']
+    #
+    #      print(verse)
 
 
 if __name__ == "__main__":
@@ -123,9 +124,9 @@ if __name__ == "__main__":
     bot.get_random_verse()
     bot.format_texts()
 
-    if DEBUG:
-        bot.print_verse()
-        exit(0)
+    #  if DEBUG:
+    #      bot.print_verse()
+        #  exit(0)
 
     bot.write_verse_to_local_file()
 
